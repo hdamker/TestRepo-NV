@@ -17,6 +17,7 @@ jobs:
       - name: Emit warning annotations
         run: |
           url="https://github.com/camaraproject/tooling/blob/main/documentation/validation/faq.md#p-006-missing-test-files"
-          echo "::warning file=README.md,line=1,title=raw URL documentation link::raw URL: ${url}"
-          echo "::warning file=README.md,line=2,title=Markdown documentation link::Markdown link: [Details](${url})"
-          echo "::warning file=README.md,line=3,title=HTML documentation link::HTML link: <a href=\"${url}\">Details</a>"
+          target=".github/workflows/annotation-link-rendering-probe.yml"
+          echo "::warning file=${target},line=18,title=raw URL documentation link::raw URL: ${url}"
+          echo "::warning file=${target},line=19,title=Markdown documentation link::Markdown link: [Details](${url})"
+          echo "::warning file=${target},line=20,title=HTML documentation link::HTML link: <a href=\"${url}\">Details</a>"
