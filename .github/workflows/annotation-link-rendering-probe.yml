@@ -1,0 +1,22 @@
+name: Annotation Link Rendering Probe
+
+on:
+  workflow_dispatch:
+  pull_request:
+    paths:
+      - ".github/workflows/annotation-link-rendering-probe.yml"
+
+permissions:
+  contents: read
+
+jobs:
+  probe:
+    name: Emit annotation link variants
+    runs-on: ubuntu-latest
+    steps:
+      - name: Emit warning annotations
+        run: |
+          url="https://github.com/camaraproject/tooling/blob/main/documentation/validation/faq.md#p-006-missing-test-files"
+          echo "::warning file=README.md,line=1,title=raw URL documentation link::raw URL: ${url}"
+          echo "::warning file=README.md,line=2,title=Markdown documentation link::Markdown link: [Details](${url})"
+          echo "::warning file=README.md,line=3,title=HTML documentation link::HTML link: <a href=\"${url}\">Details</a>"
